@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Jean Carlos Martinez Cordoba</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-lightbg text-slate-800 dark:bg-primary dark:text-slate-100 flex flex-col min-h-screen relative">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div
+            class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full mix-blend-multiply filter blur-3xl animate-blob">
+        </div>
+        <div
+            class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+        class="w-full p-4 flex justify-end fixed top-0 left-0 right-0 z-50 bg-lightbg/90 dark:bg-primary/90 backdrop-blur-md shadow-sm transition-colors duration-300">
+        <button id="theme-toggle"
+            class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors shadow-sm"
+            aria-label="Cambiar tema">
+            <i class="fas fa-moon text-xl dark:hidden text-slate-700"></i>
+            <i class="fas fa-sun text-xl hidden dark:inline text-yellow-400"></i>
+        </button>
+    </nav>
+
+    <!-- Particles Background -->
+    <div id="particles-js" class="fixed inset-0 z-0"></div>
+
+    <!-- Hero Section -->
+    <header
+        class="container mx-auto px-6 pt-28 pb-10 md:pt-36 grid grid-cols-1 lg:grid-cols-3 items-center gap-12 mt-8 relative z-10">
+
+        <!-- Columna Izquierda: Info Personal -->
+        <div class="lg:col-span-2 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 w-full"
+            data-aos="fade-right">
+
+            <!-- Foto visible arriba en móvil -->
+            <div class="lg:hidden profile-image-container shadow-lg mb-4">
+                <!-- Agregar nueva foto de perfil aquí -->
+                <img src="assets/WhatsApp Image 2026-01-22 at 2.46.25 PM (1).jpeg" alt="Jean Carlos Martinez" class="profile-image">
+            </div>
+
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs md:text-sm font-bold border border-emerald-200 dark:border-emerald-800 shadow-sm">
+                <span class="relative flex h-3 w-3">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                Disponible para Contrato de Aprendizaje
+            </div>
+
+            <div>
+                <h1
+                    class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-800 dark:text-white leading-tight mb-2 tracking-tight">
+                    Jean Carlos<br><span class="text-secondary">Martinez Cordoba</span>
+                </h1>
+                <h2 class="text-xl md:text-3xl text-slate-500 dark:text-slate-400 font-semibold">
+                    Desarrollador
+                </h2>
+            </div>
+
+            <div
+                class="text-base md:text-lg text-slate-600 dark:text-slate-300 space-y-4 leading-relaxed text-justify lg:text-left glass p-6 md:p-8 rounded-2xl border-l-4 border-secondary shadow-sm w-full">
+                <p>
+                    Desarrollador de software en formación en <strong>Tecnólogo en Análisis y Desarrollo de
+                        Software</strong> con enfoque Full-Stack.
+                    Domino la creación de soluciones web robustas: desde el <strong>Backend</strong> (NestJS, PHP),
+                    hasta el <strong>Frontend</strong> (React.js, HTML5/CSS3).
+                </p>
+                <p>
+                    Experto en gestión de bases de datos relacionales (SQL, PostgreSQL) y diseño de interfaces (UI/UX)
+                    con <strong>Figma</strong>.
+                </p>
+                <p class="font-bold text-secondary">
+                    Busco contrato de aprendizaje para aportar valor en proyectos desafiantes y consolidar mi
+                    experiencia profesional, preferiblemente en modalidad teletrabajo.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-4 pt-4">
+                <a href="https://wa.me/573143505120?text=Hola%20Jean%20Carlos,%20vi%20tu%20portafolio%20y%20me%20interesa%20tu%20perfil."
+                    target="_blank"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-green-600 hover:bg-green-500 text-white rounded-xl font-bold transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                    <i class="fab fa-whatsapp text-xl group-hover:scale-110 transition-transform"></i> Contactar
+                </a>
+                <a href="#" onclick="handleEmail(event)"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-secondary hover:bg-blue-600 text-white rounded-xl font-bold transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                    <i class="fas fa-envelope text-xl group-hover:scale-110 transition-transform"></i> Correo
+                </a>
+
+                <a href="assets/Hoja_de_Vida_Jean_Carlos_Martinez.pdf" target="_blank" download="Hoja_de_Vida_Jean_Carlos_Martinez.pdf"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl font-bold transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                    <i class="fas fa-file-pdf text-xl group-hover:scale-110 transition-transform"></i> Hoja de Vida
+                </a>
+
+                <a href="https://github.com/Jhanca2006" target="_blank"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-xl font-bold transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                    <i class="fab fa-github text-xl group-hover:scale-110 transition-transform"></i> GitHub
+                </a>
+            </div>
+
+            <div
+                class="flex items-center justify-center lg:justify-start gap-2 text-sm text-slate-500 dark:text-slate-400 pt-2">
+                <i class="fas fa-map-marker-alt text-red-500"></i> <span class="font-medium">Pitalito Huila</span>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Foto y Gráfica -->
+        <div class="lg:col-span-1 w-full flex flex-col items-center justify-center gap-10" data-aos="fade-left">
+            <!-- Foto visible solo en desktop -->
+            <div class="hidden lg:block profile-image-container">
+                <!-- Agregar nueva foto de perfil aquí -->
+                <img src="assets/WhatsApp Image 2026-01-22 at 2.46.25 PM (1).jpeg" alt="Jean Carlos Martinez" class="profile-image">
+            </div>
+
+            <!-- Gráfica Radar -->
+            <div
+                class="bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl shadow-xl w-full max-w-md border border-slate-100 dark:border-slate-700 backdrop-blur-md">
+                <h3 class="text-center font-bold text-lg mb-4 text-slate-800 dark:text-slate-100">Competencias Clave
+                </h3>
+                <div class="relative h-64 w-full">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE CARRUSEL GIGANTE -->
+    <section class="w-full relative z-20 mb-16 mt-8" data-aos="fade-up">
+        <div class="carousel-strip">
+            <h3
+                class="text-center text-xl md:text-2xl font-bold mb-10 text-slate-600 dark:text-slate-300 tracking-widest uppercase opacity-90">
+                Stack Tecnológico</h3>
+
+            <div class="flex overflow-hidden">
+                <!-- El contenedor que se mueve -->
+                <div class="carousel-track animate-scroll-left" id="carousel-track-container">
+                    <!-- JS llena esto -->
+                </div>
+            </div>
+
+            <!-- Degradados laterales -->
+            <div
+                class="absolute top-0 left-0 h-full w-12 md:w-24 bg-gradient-to-r from-lightbg dark:from-primary to-transparent z-20 pointer-events-none">
+            </div>
+            <div
+                class="absolute top-0 right-0 h-full w-12 md:w-24 bg-gradient-to-l from-lightbg dark:from-primary to-transparent z-20 pointer-events-none">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="py-8 relative z-10 bg-white/50 dark:bg-slate-800/30" data-aos="fade-up">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto text-center">
+                <h3 class="text-3xl font-bold mb-6 text-slate-800 dark:text-white">Perfil Profesional</h3>
+                <p
+                    class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-12 max-w-4xl mx-auto">
+                    Profesional orientado a la mejora continua con una sólida capacidad para transformar desafíos técnicos en soluciones funcionales. Cuento con experiencia directa en el ecosistema Agrotech, donde desarrollé habilidades críticas en visión de negocio y trabajo en equipo. Me distingo por mi proactividad para identificar cuellos de botella y proponer arquitecturas de software que generen valor real al usuario final.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div
+                        class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-md border-b-4 border-blue-500 hover:shadow-lg transition-shadow">
+                        <i class="fas fa-search text-3xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-lg text-slate-700 dark:text-slate-200">Curioso</h4>
+                    </div>
+                    <div
+                        class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-md border-b-4 border-green-500 hover:shadow-lg transition-shadow">
+                        <i class="fas fa-users text-3xl text-green-500 mb-3"></i>
+                        <h4 class="font-bold text-lg text-slate-700 dark:text-slate-200">Colaborativo</h4>
+                    </div>
+                    <div
+                        class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-md border-b-4 border-yellow-500 hover:shadow-lg transition-shadow">
+                        <i class="fas fa-lightbulb text-3xl text-yellow-500 mb-3"></i>
+                        <h4 class="font-bold text-lg text-slate-700 dark:text-slate-200">Creativo</h4>
+                    </div>
+                    <div
+                        class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-md border-b-4 border-red-500 hover:shadow-lg transition-shadow">
+                        <i class="fas fa-rocket text-3xl text-red-500 mb-3"></i>
+                        <h4 class="font-bold text-lg text-slate-700 dark:text-slate-200">Proactivo</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline de Experiencia Section -->
+    <section class="py-8 relative z-10" data-aos="fade-up">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold mb-12 text-center text-slate-800 dark:text-white">Trayectoria Profesional</h3>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- Línea vertical -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-purple-500 to-cyan-500 h-full rounded-full"></div>
+
+                    <!-- Eventos -->
+                    <div class="space-y-12">
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-lg text-slate-800 dark:text-white">2023 - 2026</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Tecnólogo en Análisis y Desarrollo de Software - SENA</p>
+                                    <p class="text-sm text-slate-500 dark:text-slate-500">Desarrollo de proyectos full-stack con NestJS y React.</p>
+                                </div>
+                            </div>
+                            <div class="w-4 h-4 bg-purple-500 rounded-full border-4 border-white dark:border-slate-900 absolute left-1/2 transform -translate-x-1/2"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-4 h-4 bg-cyan-500 rounded-full border-4 border-white dark:border-slate-900 absolute left-1/2 transform -translate-x-1/2"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg border-r-4 border-cyan-500">
+                                    <h4 class="font-bold text-lg text-slate-800 dark:text-white">2023 - 2025</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Proyecto Agrotech - Desarrollador Full-Stack</p>
+                                    <p class="text-sm text-slate-500 dark:text-slate-500">Diseño UI/UX, desarrollo backend y frontend.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Grid Section -->
+    <section class="container mx-auto px-4 py-8" data-aos="fade-up">
+        <h3 class="text-2xl font-bold mb-10 text-center text-slate-800 dark:text-white">
+            <i class="fas fa-layer-group text-secondary mr-2"></i> Detalle de Habilidades
+        </h3>
+
+        <div class="flex flex-wrap justify-center gap-3" id="skill-filters">
+            <button
+                class="filter-btn active px-5 py-2 rounded-full text-sm font-bold bg-secondary text-white transition-colors shadow-sm"
+                data-filter="all">Todos</button>
+            <button
+                class="filter-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                data-filter="backend">Backend</button>
+            <button
+                class="filter-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                data-filter="frontend">Frontend</button>
+            <button
+                class="filter-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                data-filter="database">Base de Datos</button>
+            <button
+                class="filter-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                data-filter="tools">Herramientas</button>
+            <button
+                class="filter-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                data-filter="devops">DevOps</button>
+        </div>
+
+        <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 skills-hex-grid" id="skills-grid">
+            <!-- JS Populates this -->
+        </div>
+    </section>
+
+    <!-- Project Section -->
+    <section class="py-8 relative z-10" data-aos="fade-up">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold mb-12 text-center text-slate-800 dark:text-white">Proyecto Destacado</h3>
+
+            <div
+                class="max-w-5xl mx-auto bg-white dark:bg-slate-800 rounded-3xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-shadow duration-300 group">
+                <div class="p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <div>
+                            <h4 class="text-3xl font-bold text-secondary mb-1">Agrotech</h4>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                Proyecto Formativo SENA | Full-Stack</p>
+                        </div>
+                        <span
+                            class="px-4 py-1.5 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100 text-xs font-bold rounded-full">Agricultura
+                            Tech</span>
+                    </div>
+
+                    <p class="text-slate-700 dark:text-slate-300 mb-8 leading-relaxed text-lg">
+                        Agrotech integra tecnología en la agricultura para optimizar el monitoreo de cultivos y la
+                        gestión de recursos.
+                        Incluye módulos para registro de cultivos, análisis de datos y una plataforma web intuitiva.
+                    </p>
+                    <div class="bg-slate-50 dark:bg-slate-700/50 p-6 rounded-xl border-l-4 border-secondary mb-10">
+                                            <p class="text-slate-700 dark:text-slate-200 text-sm md:text-base leading-relaxed">
+                                                <strong>Mi Rol:</strong> Como diseñador frontend principal, manejé todo el proyecto, incluyendo el diseño de UI/UX en Figma, desarrollo del frontend con React, y contribuciones menores en backend con NestJS y gestión de base de datos en pgAdmin.
+                                            </p>
+                                        </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 mb-10">
+                        <div
+                            class="p-5 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800">
+                            <h5 class="font-bold mb-3 flex items-center gap-3 text-lg text-slate-800 dark:text-white"><i
+                                    class="fas fa-server text-emerald-500"></i> Backend & DB</h5>
+                            <p class="text-base text-slate-600 dark:text-slate-400">NestJS, Node.js, PostgreSQL
+                                (pgAdmin).</p>
+                        </div>
+                        <div
+                            class="p-5 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800">
+                            <h5 class="font-bold mb-3 flex items-center gap-3 text-lg text-blue-500"><i
+                                    class="fas fa-desktop text-blue-500"></i> Frontend & UX</h5>
+                            <p class="text-base text-slate-600 dark:text-slate-400">React.js, Figma, HTML5, CSS3.</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200 dark:border-slate-700 pt-8 text-center">
+                        <a href="https://github.com/KEVINALEXIS1079/Agrotech" target="_blank"
+                            class="inline-flex justify-center items-center px-8 py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold transition-colors shadow-md gap-3">
+                            <i class="fab fa-github text-xl"></i> Ver Repositorio del Proyecto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Scroll Top Button -->
+    <button id="scrollTopBtn" onclick="scrollToTop()"
+        class="p-4 rounded-full bg-secondary text-white shadow-xl hover:bg-blue-600 transition-transform hover:-translate-y-1"
+        title="Volver arriba">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Skill Detail Modal -->
+    <div id="skill-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop">
+        </div>
+
+        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+            <!-- Modal Panel -->
+            <div class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-slate-800 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                id="modal-panel">
+
+                <div class="bg-white dark:bg-slate-800 px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-slate-700 sm:mx-0 sm:h-12 sm:w-12 transition-colors duration-300"
+                            id="modal-icon-bg">
+                            <i class="fas fa-code text-2xl text-blue-600 dark:text-blue-400" id="modal-icon"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+                            <h3 class="text-2xl font-bold leading-6 text-slate-900 dark:text-white mb-2"
+                                id="modal-title">Nombre de Habilidad</h3>
+                            <div class="mt-2 text-left">
+                                <p class="text-sm text-slate-500 dark:text-slate-300 leading-relaxed"
+                                    id="modal-description">
+                                    Descripción detallada de la habilidad...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional: Add a 'View Projects' button or similar if desired later -->
+
+                <!-- Close X Button -->
+                <button onclick="closeModal()"
+                    class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+        class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto py-12 transition-colors relative z-10">
+        <div class="container mx-auto px-4 text-center">
+            <h4 class="text-2xl font-bold mb-8 text-slate-700 dark:text-slate-300">¿Listo para trabajar juntos?</h4>
+            <div class="flex justify-center gap-10 mb-8">
+                <a href="#" onclick="handleEmail(event)"
+                    class="text-5xl text-slate-400 hover:text-secondary transition-all duration-300 transform hover:scale-125 hover:rotate-6"><i
+                        class="fas fa-envelope"></i></a>
+                <a href="https://wa.me/573143505120"
+                    class="text-5xl text-slate-400 hover:text-green-500 transition-all duration-300 transform hover:scale-125 hover:-rotate-6"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="https://github.com/Jhanca2006"
+                    class="text-5xl text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all duration-300 transform hover:scale-125 hover:rotate-6"><i
+                        class="fab fa-github"></i></a>
+            </div>
+            <p class="text-sm text-slate-400">© 2025 Jean Carlos Martinez Cordoba. <br>Desarrollado con <i
+                    class="fas fa-heart text-red-500 animate-pulse"></i> y NestJS/React.</p>
+
+            <a href="documentation.html" target="_blank" rel="noopener noreferrer" title="Documentación Técnica"
+                class="absolute bottom-4 left-4 inline-flex items-center justify-center w-10 h-10 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-secondary dark:hover:text-secondary transition-all shadow-sm opacity-50 hover:opacity-100">
+                <i class="fas fa-file-alt"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Logic -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

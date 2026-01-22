@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Utility for pausing animation */
+.pause {
+    animation-play-state: paused;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass {
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* Tira del Carrusel */
+.carousel-strip {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 3rem 0;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(200, 200, 200, 0.2);
+    border-bottom: 1px solid rgba(200, 200, 200, 0.2);
+    margin: 2rem 0;
+}
+
+.dark .carousel-strip {
+    background: rgba(15, 23, 42, 0.4);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    gap: 3rem;
+    /* Espacio entre iconos */
+}
+
+@media (min-width: 768px) {
+    .carousel-track {
+        gap: 5rem;
+    }
+}
+
+/* Tarjeta de Habilidad en Carrusel (Estática, sin hover interactivo) */
+.tech-card {
+    min-width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+    transform: scale(1.05);
+}
+
+.dark .tech-card {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+@media (min-width: 768px) {
+    .tech-card {
+        min-width: 150px;
+        height: 150px;
+    }
+}
+
+/* Foto de perfil */
+.profile-image-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    padding: 4px;
+    background: #3B82F6;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+    transition: all 0.5s ease;
+}
+
+.profile-image-container:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+    border-color: #3B82F6;
+}
+
+@media (min-width: 1024px) {
+    .profile-image-container {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
+
+.dark .profile-image {
+    border: 4px solid #1e293b;
+}
+
+/* Scroll Top Button */
+#scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    transition: opacity 0.3s;
+}
+
+
+/* Compact Skills Grid */
+.skills-compact-grid > div {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background: #3B82F6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skills-compact-grid > div:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.dark .skills-compact-grid > div {
+    background: rgba(59, 130, 246, 0.8);
+}
+
+@media (max-width: 768px) {
+    .skills-compact-grid > div {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        flex-direction: row;
+    }
+    .skills-compact-grid > div h5 {
+        display: none;
+    }
+}
+
+/* Button-like Skills Grid */
+.skills-hex-grid > div {
+    background: rgba(30, 41, 59, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #1e293b;
+    transition: all 0.3s;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.skills-hex-grid > div:hover {
+    transform: translateY(-5px);
+    border-color: #3B82F6;
+}
+
+.dark .skills-hex-grid > div {
+    background: transparent;
+    border-color: rgba(59, 130, 246, 0.8);
+    color: white;
+}
+
+.skills-hex-grid > div i {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: inherit;
+    transition: transform 0.3s;
+}
+
+.skills-hex-grid > div:hover i {
+    transform: scale(1.1);
+}
+
+.skills-hex-grid > div h5 {
+    font-size: 0.875rem;
+    font-weight: bold;
+    text-align: center;
+    color: inherit;
+    margin-bottom: 4px;
+}
+
+.skills-hex-grid > div span {
+    font-size: 0.75rem;
+    color: inherit;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+    .skills-hex-grid > div {
+        padding: 0.75rem 1.5rem;
+    }
+    .skills-hex-grid > div i {
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+    }
+    .skills-hex-grid > div h5 {
+        font-size: 0.75rem;
+    }
+    .skills-hex-grid > div span {
+        font-size: 0.625rem;
+    }
+}
+
+#skills-grid {
+    display: grid;
+    gap: 25px;
+    padding: 20px 0;
+}
