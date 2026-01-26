@@ -365,6 +365,16 @@ if (modal) {
     });
 }
 
+// Función para descargar el PDF
+function downloadPDF() {
+    const link = document.createElement('a');
+    link.href = 'assets/Hoja de vida Jean Carlos.pdf';
+    link.download = 'Hoja_de_Vida_Jean_Carlos_Martinez.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
 // Particles.js Configuration
 console.log('Initializing particles.js...');
 particlesJS('particles-js', {
